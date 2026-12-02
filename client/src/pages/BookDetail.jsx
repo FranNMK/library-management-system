@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { list, addBook, removeBook } = useReadingList();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -90,6 +92,24 @@ export default function BookDetail() {
           {book.description && (
             <p className="book-detail__description">{book.description}</p>
           )}
+
+          <div className="book-detail__actions">
+            {list.some((b) => b.id === book.id) ? (
+              <button
+                className="btn btn--ghost"
+                onClick={() => removeBook(book.id)}
+              >
+                ✕ Remove from Reading List
+              </button>
+            ) : (
+              <button
+                className="btn btn--primary"
+                onClick={() => addBook({ id: book.id, title: book.title, author: book.author })}
+              >
+                + Add to Reading List
+              </button>
+            )}
+          </div>
         </div>
       </article>
     </div>
