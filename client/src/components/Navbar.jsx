@@ -25,6 +25,13 @@ export default function Navbar() {
           <Link to="/book-spaces" className="navbar__link">Book a Space</Link>
         )}
 
+        {user?.role === 'LIBRARIAN' && (
+          <>
+            <Link to="/admin/borrow-requests" className="navbar__link navbar__link--admin">Borrow Requests</Link>
+            <Link to="/admin/bookings" className="navbar__link navbar__link--admin">Bookings</Link>
+          </>
+        )}
+
         <Link to="/reading-list" className="navbar__link navbar__link--list">
           Reading List
           {list.length > 0 && (
